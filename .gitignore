@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.python/
+.uv-cache/
+build/
+.env

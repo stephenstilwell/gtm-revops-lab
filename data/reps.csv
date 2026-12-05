@@ -1,0 +1,5 @@
+rep_id,name,territory,ramp_pct
+R1,Rep 1,Americas-Growth,100
+R2,Rep 2,Americas-Enterprise,100
+R3,Rep 3,EMEA-Growth,75
+R4,Rep 4,EMEA-Enterprise,100

@@ -1,0 +1,6 @@
+source_id,domain,account_id,stage,close_date,amount,next_step
+I001,ASTER-LOGISTICS.EXAMPLE,A001,Proposal,2025-09-20,24000,Review quote
+I002,aster-logistics.example,A002,Negotiation,2025-08-01,30000,
+I003,new-prospect.example,A999,Verbal,09/20/25,TBD,
+I004,cairn-energy.example,A027,Discovery,2025-09-25,12000,Book discovery
+I005,linden-networks.example,A072,Closed Won,2025-08-10,-50,

@@ -1,0 +1,9 @@
+{
+  "totalSize": 3,
+  "done": false,
+  "nextRecordsUrl": "/services/data/v60.0/query/01gLAB-2",
+  "records": [
+    {"Id": "001LAB000000001", "Name": "Aster Logistics"},
+    {"Id": "001LAB000000002", "Name": "Bramble Logistics"}
+  ]
+}
