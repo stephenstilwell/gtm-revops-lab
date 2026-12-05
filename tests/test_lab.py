@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from revops.__main__ import capstone
 from revops.data import ROOT, TABLES, generate, load
 from revops.integration import query_records, replay, review_packet, review_tool
-from revops.operations import audit, deal_desk, forecast, movements, payouts, plan, report
+from revops.operations import audit, deal_desk, forecast, movements, payouts, pipeline_bridge, plan, report
 from revops.policy import AS_OF, FINAL, QUOTA_POOL, allocate_quota, approval_routes
 from revops.policy import commission, scope, territory
 
@@ -114,6 +114,37 @@ class WarehouseTests(unittest.TestCase):
         packet = capstone(self.db)
         self.assertEqual(packet["actual_booked_arr_cents"], 222_290_400)
         self.assertEqual(packet["august_commit_variance_cents"], -120_565_200)
+
+    def test_pipeline_bridge_ties_to_independent_snapshot_reports(self):
+        for ending in (date(2025, 9, 15), FINAL):
+            with self.subTest(ending=ending):
+                bridge = pipeline_bridge(self.db, ending)
+                for date_key, balance_key in ((AS_OF, "opening_cents"), (ending, "ending_cents")):
+                    self.assertEqual(bridge[balance_key],
+                                     sum(row["open_cents"] for row in report(self.db, date_key)))
+                self.assertEqual(bridge["opening_cents"] + sum(bridge["movement_cents"].values()),
+                                 bridge["ending_cents"])
+        september = pipeline_bridge(self.db, date(2025, 9, 15))
+        self.assertEqual(september["movement_cents"]["Pushed out"], -50_779_200)
+        deal = next(row for row in september["opportunities"] if row["opportunity_id"] == "O008")
+        self.assertEqual((deal["movement"], deal["delta_cents"]), ("Pushed out", -4_872_000))
+        with self.assertRaises(ValueError):
+            pipeline_bridge(self.db, AS_OF)
+
+    def test_bridge_distinguishes_missing_and_pulled_in_deals(self):
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("CREATE TABLE snapshots (snapshot_date, opportunity_id, stage, close_date, amount_cents)")
+            db.executemany("INSERT INTO snapshots VALUES (?, ?, 'Proposal', ?, ?)", [
+                ("2025-08-15", "missing", "2025-09-30", 500),
+                ("2025-08-15", "pulled", "2025-10-01", 300),
+                ("2025-09-15", "pulled", "2025-09-30", 300),
+                ("2025-08-15", "resized", "2025-09-30", 600),
+                ("2025-09-15", "resized", "2025-09-30", 800),
+            ])
+            self.assertEqual(pipeline_bridge(db, date(2025, 9, 15))["movement_cents"], {
+                "Missing from ending snapshot": -500, "Pulled into quarter": 300, "Resized": 200,
+            })
 
     def test_agent_packet_has_dated_evidence(self):
         packet = review_packet(self.db)

@@ -1,12 +1,21 @@
-# 01 CRM architecture and Salesforce administration
+# 01 Salesforce administration and release management
 
-**Scenario** Sales wants stricter forecasting and a repeatable import. Reps need a clear next action, managers need an exception view, and the integration identity needs only the fields it exports.
+**Outcome** Configure and demonstrate an opportunity control, then decide whether it is ready for release. Use [case A](../cases/quarter-close.md#a-salesforce-release-incident--september-8) for the incident and the [training-org procedure](../salesforce/README.md) for setup. Allow 90 minutes, plus org setup.
 
-**Objective** Design a four-object map and prove one stage gate, one idempotent import, and one access rule in a training org.
+## 1. Map the lifecycle
 
-1. Diagram Lead conversion into Account and Contact, with an optional Opportunity. Add an Opportunity Contact Role for the buyer. Document the distinct ownership of an Account and Opportunity, and decide which team can edit each field in your proposal.
-2. Define stage exit evidence. For Discovery require a confirmed problem and buyer contact, for Evaluation a success criterion, for Proposal a scoped quote, and for Negotiation a named procurement milestone. Define Closed Won evidence as an executed order and Closed Lost evidence as a coded loss reason.
-3. Complete the [training-org procedure](../salesforce/README.md). Capture the validation-rule results, record counts after a repeat import, and the access matrix. Run the optional Flow or reproduce its filter in a report.
-4. Explain where controls belong. Server-side validation protects edits from UI and integrations. A report can surface existing exceptions. Sharing controls access to rows, field permissions control field visibility and editability, and an automation user needs explicit access to run its job.
+Draw Lead, Account, Contact, Opportunity and Opportunity Contact Role. Walk one converted lead through qualification and a later expansion. Distinguish company ownership, deal ownership and the buying contact. For Discovery through Closed Won and Closed Lost, name a buyer milestone or outcome that makes each stage credible.
 
-**Check** Show that an early-stage record saves with a blank Next Step, a Proposal does not, and the same Proposal saves after adding a next step. Demonstrate one real access difference between two user personas. Confirm that repeating an external-ID upsert changes one Account and creates zero duplicates. Include one reason to avoid blocking a quick opportunity creation with later-stage criteria.
+## 2. Build and diagnose
+
+In the training org, configure the custom external ID and approval picklist. Compare a page layout, field permissions and record sharing using the rep and approver personas. Keep object and record access constant when testing the field. Test the same record through the UI and API where your org supports both. Repeat the upsert and record the before and after IDs and counts.
+
+Implement the strict Proposal validation rule in the training-org guide first. Reproduce the legacy-record failure. Design a transition-scoped version and test entry with a blank next step, clearing a populated next step while still in Proposal, and a permitted unrelated edit. Decide whether to clear the backlog before tightening the rule or to use a staged rollout with a monitoring report.
+
+## 3. Defend the release
+
+Configure the task Flow and test first entry into Pending, an unrelated update, and a second entry after rejection. Explain what a task owner should do when the approval is already closed. Provide a release sheet with persona, channel, record state, result and evidence for at least six cases. Include an API identity, bulk or repeat input, an approved backout owner, and one signal that would trigger backout. For offline study, label every check **Designed** until it has run in an org.
+
+**Interview prompt** A user says the field is safe because it is hidden from their layout. How would you prove or disprove that assertion, and what would you change first?
+
+After submitting the design, review the [Salesforce solution](../solutions/01-salesforce.md).

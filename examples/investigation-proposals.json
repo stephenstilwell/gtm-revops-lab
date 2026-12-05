@@ -1,0 +1,6 @@
+[
+  {"action": "hold_invoice_release", "subject": "O014", "evidence_id": "518a6aba31e8991d", "amount_cents": 3780000},
+  {"action": "review_duplicate_installment", "subject": "INV-013B", "evidence_id": "518a6aba31e8991d", "amount_cents": 4137200},
+  {"action": "resolve_renewal_status", "subject": "O031", "evidence_id": "7d0952610430c4e4", "amount_cents": 2462400},
+  {"action": "review_capacity_gap", "subject": "Q4", "evidence_id": "23466ba4ae83a983", "amount_cents": 59900000}
+]

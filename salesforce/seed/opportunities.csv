@@ -1,0 +1,5 @@
+Lab_Opportunity_ID__c,Lab_Account_Key,Name,Amount,CloseDate,NextStep
+O012,A012,Meridian O012,26316,2025-09-21,Confirm seat count with procurement
+O013,A013,Meridian O013,39372,2025-09-25,Verify net 60 approval with Finance
+O014,A014,Meridian O014,37800,2025-09-21,Request approval on signed quote version
+O016,A016,Meridian O016,54000,2025-09-12,Confirm buyer milestones

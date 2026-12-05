@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from .data import ROOT
-from .policy import AS_OF, END, FINAL, QUOTA_POOL, STAGES, START
+from .policy import AS_OF, END, FINAL, QUOTA_POOL, SNAPSHOTS, STAGES, START
 from .policy import allocate_quota, approval_routes, commission, rounded, territory
 
 
@@ -98,6 +98,26 @@ def movements(db, earlier=AS_OF, later=FINAL):
           AND a.stage NOT IN ('Closed Won', 'Closed Lost')
         ORDER BY a.opportunity_id
     """, (earlier.isoformat(), later.isoformat(), START.isoformat(), END.isoformat(), END.isoformat()))]
+
+
+def pipeline_bridge(db, ending, opening=AS_OF):
+    if opening not in SNAPSHOTS or ending not in SNAPSHOTS or ending <= opening:
+        raise ValueError("Choose two supported snapshot dates in chronological order")
+    sql = (ROOT / "sql/pipeline_bridge.sql").read_text(encoding="utf-8")
+    params = dict(opening=opening.isoformat(), ending=ending.isoformat(),
+                  start=START.isoformat(), end=END.isoformat())
+    rows = [dict(row) for row in db.execute(sql, params)]
+    summary = defaultdict(int)
+    for row in rows:
+        summary[row["movement"]] += row["delta_cents"]
+    return {
+        "opening": opening.isoformat(),
+        "ending": ending.isoformat(),
+        "opening_cents": sum(row["opening_cents"] for row in rows),
+        "ending_cents": sum(row["ending_cents"] for row in rows),
+        "movement_cents": dict(sorted(summary.items())),
+        "opportunities": rows,
+    }
 
 
 def plan(db):

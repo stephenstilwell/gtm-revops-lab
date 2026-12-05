@@ -1,12 +1,19 @@
-# 07 Sales compensation
+# 07 Sales compensation and dispute resolution
 
-**Scenario** Sales challenges a commission statement. Finance needs an auditable path from a booking through rep credit to payout.
+**Outcome** Reconcile a baseline payout and correct a disputed statement without changing the booking history. Use [case D](../cases/quarter-close.md#d-compensation-dispute--october-3). Allow 75 minutes.
 
-**Objective** Reconcile all rep credit to booked ARR and explain marginal accelerators with a hand calculation.
+## 1. Build a baseline statement
 
-1. Use final Q3 Closed Won opportunity ARR and the owner recorded on the opportunity. Exclude open, lost and October deals. Group by rep, then join to quotas with zero for reps without credit.
-2. Compute attainment as credit divided by quota. Calculate payout as 8% through quota and 12% above quota. Round once at the rep-quarter payout level using half-up rounding. On $125,000 credit and $100,000 quota, the first $100,000 earns $8,000 and the next $25,000 earns $3,000.
-3. Run `python -m revops payouts` and compare with the October report. Produce a rep statement with the eligible opportunity IDs, credit, attainment and payout. Use the ledger command for totals and query the snapshot and opportunity tables for detail.
-4. Draft a dispute record for a hypothetical owner transfer shortly before close. Include source evidence, plan version, effective date, disputed amount, reviewer and decision. Specify who can approve an adjustment and how to preserve the original payout history.
+Select eligible final-Q3 opportunity IDs, booking dates, reps and ARR. Aggregate credit by rep and join to quota. Compute attainment, base payout and accelerator payout. Cover zero credit, a dollar exactly at quota, and credit above the threshold. Use `python -m revops payouts` to verify after calculating manually. Tie total credit to the independent Finance report.
 
-**Check** Total credit is $2,222,904. The example payout is $11,000. Test zero credit and exactly-at-quota credit. Describe why a calculation rerun and a payment posting need distinct idempotency controls.
+## 2. Investigate the disputed booking
+
+Draw the timeline for booking, owner change, plan exception and statement freeze. Decide which evidence controls. Build an original and corrected statement for each rep with credit, quota, attainment, and rates. Show signed credit and payout deltas. Reconcile at rep and booking level and explain why total payout can change while total credit stays fixed.
+
+## 3. Prepare an approval packet
+
+Create an adjustment record with booking ID, source versions, effective date, statement version, deltas, reason and a stable adjustment key. Assign an approver and someone responsible for payout release. Explain how a rerun before release and an adjustment after payroll would be handled differently. Keep the original statement accessible and show evidence that nobody was paid twice.
+
+**Interview prompt** A VP asks for all commission to follow the current Opportunity Owner. What evidence do you request, and what do you do if the plan or side agreement is ambiguous?
+
+Compare with the [compensation solution](../solutions/07-compensation.md).

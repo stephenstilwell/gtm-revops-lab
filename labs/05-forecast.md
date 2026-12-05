@@ -1,12 +1,19 @@
-# 05 Pipeline forecasting
+# 05 Forecasting and weekly inspection
 
-**Scenario** The VP asks how much Q3 the team can call and what changed between August and September.
+**Outcome** Build a snapshot-based forecast, reconcile pipeline movement, and defend a management call using only information available on the meeting date. Start with [case C](../cases/quarter-close.md#c-forecast-call--september-15). Allow 90 minutes.
 
-**Objective** Produce three calls for two snapshots, identify a slipped deal, and calculate a signed forecast variance against actuals.
+## 1. Calculate the baseline
 
-1. Use the stage map in [policy.py](../revops/policy.py). Sum mutually exclusive category amounts. Commit call is Closed plus Commit. Upside adds Best Case. Weighted call adds Closed to probability-weighted open ARR, rounding once. Categories are stage-derived for the baseline. Managers may use buyer evidence to challenge these calls.
-2. Run `python -m revops forecast --as-of 2025-08-15` and again for September 15. Explain why a later forecast can be less accurate even as booked ARR grows. Compare each call to final actuals and use a consistent error sign, forecast minus actual.
-3. Run `python -m revops slippage`. Trace O008 from the August snapshot to the final snapshot. Slippage here means an open deal targeting Q3 at the prior snapshot with a Q4-or-later close date in the later snapshot. Separate losses, new pipeline and amount changes if you build a full waterfall. The command reports only the slippage component.
-4. Prepare a meeting note for one deal, with owner, evidence needed from the buyer, and date to revisit the call. Discuss which calibration data would be needed before interpreting weighted pipeline as an expected value.
+At each of August 15 and September 15, compute booked ARR, open amounts by category, Commit, Upside and weighted calls. Use one snapshot and the Q3 close window. Write the formula for each and show why simply summing every amount plus bookings can double count. Use [policy.py](../revops/policy.py) for stage definitions.
 
-**Check** August Commit is $1,017,252 and September Commit is $2,448,576. Final actuals are $2,222,904, so signed errors are −$1,205,652 and +$225,672. O008 moves from September 7 to October 5 with $48,720 prior ARR.
+## 2. Reconcile the movement
+
+At opportunity grain, bridge August 15 in-quarter open ARR to September 15 in-quarter open ARR. Partition changes into deal arrivals, pushed or pulled dates, won, lost, retained and resized. Identify any records that vanish and flag them for source review. Compute an independent ending total. Then use `python -m revops bridge` and compare with the [SQL reference](../sql/pipeline_bridge.sql). Explain why this bridge measures open pipeline balance rather than missed bookings.
+
+## 3. Run the forecast meeting
+
+Freeze your September baseline. Log each case adjustment with dated evidence, previous and proposed category, owner and review trigger. Submit a point call and describe the upside you would communicate. Reveal October 1 afterward, calculate signed forecast errors, and explain the limits of comparing calls at different horizons. Propose a calibration check that compares cohorts at the same number of days before quarter close.
+
+**Interview prompt** Your Commit is falling while booked ARR is rising. What questions help distinguish healthy conversion from a deteriorating forecast?
+
+Compare with the [forecast solution](../solutions/05-forecast.md).

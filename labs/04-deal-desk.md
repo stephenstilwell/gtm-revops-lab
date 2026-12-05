@@ -9,4 +9,4 @@
 3. Run `python -m revops desk`. Choose one pending deal and write an internal approval request with the scope, ARR, TCV, deviation, and requested decision. Explain how a quote change would invalidate approval on a previous version. With the Salesforce Flow lab, show how the transition into Pending generates one review task.
 4. Compare your implementation with [policy.py](../revops/policy.py). Even where discount is attractive, calculate the impact of delayed payment and ask who has authority to accept the trade-off.
 
-**Check** The request yields $21,600 ARR, $43,200 subscription value and $48,200 TCV. Finance alone is required for the base case. Increasing the discount to 20.01% and enabling custom terms requires Sales, Finance and Legal.
+Compare with the [reference solution](../solutions/04-deal-desk.md).

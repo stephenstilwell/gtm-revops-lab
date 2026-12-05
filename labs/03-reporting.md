@@ -1,12 +1,21 @@
-# 03 Commercial reporting
+# 03 Commercial and executive reporting
 
-**Scenario** The CFO needs quarter-close bookings and the VP of Sales needs a territory summary. Joining three snapshots together by opportunity ID alone will multiply dollars.
+**Outcome** Publish a reconciled scorecard and give the CFO and CRO separate decisions. Use [case E](../cases/quarter-close.md#e-executive-review--october-2). Allow 75 minutes.
 
-**Objective** Produce a four-territory quarter report, document metric denominators, and reconcile independently to booked ARR.
+## 1. Establish the grain
 
-1. Open `build/lab.sqlite` in a SQLite client or Python. Confirm uniqueness of `(snapshot_date, opportunity_id)`. Join to the Opportunity and Rep grains and filter to one snapshot before grouping.
-2. From the October 1 snapshot, use the half-open close date window July 1 to October 1. Calculate won ARR, open ARR, wins and losses using conditional aggregates. Add count-based win rate with `NULLIF(wins + losses, 0)` and per-territory coverage using the plan quotas.
-3. Run an independent deal-grain query with just snapshot and close filters. Inspect one closed won row and use its quote to recompute booked ARR. In Salesforce, build an Opportunities report grouped by owner with explicit closed-won and close-date filters. Document why the training org's small live report and the synthetic warehouse will have different totals.
-4. Compare with [quarter.sql](../sql/quarter.sql) and run `python -m revops report --as-of 2025-10-01`.
+Inspect the snapshot key in [schema.sql](../sql/schema.sql). Choose the October 1 snapshot and filter to the half-open Q3 close window. Explain why the snapshot date and close date serve different purposes. Compute territory booked ARR, wins and losses. Compute company win rate from total counts and company attainment from total quota. Distinguish bookings, TCV, recognized revenue and cash.
 
-**Check** Four territory rows sum to $2,222,904. Re-running at August 15 gives $258,612 booked ARR. Explain why the amount represents annualized subscription bookings, and why using TCV or omitting the snapshot filter changes the CFO's metric.
+## 2. Reconcile and investigate
+
+Write a second query at opportunity grain without joining any product detail. Sample one booked deal and tie its ARR to a quote. Explain how a product join could cause duplication and why `SUM(DISTINCT amount_cents)` would drop different deals with equal value. Quantify the two live-report discrepancies in the case and show a signed bridge from the hypothetical live total to the frozen total. Run `python -m revops report --as-of 2025-10-01` after building your query.
+
+Calculate coverage as of September 15 using the [company policy](../docs/company.md). Decide what to show when the quota remainder is already covered by bookings. Investigate one territory that looks materially different from the company aggregate.
+
+## 3. Present the decision
+
+Publish a one-page brief with as-of date, metric definitions and sign-off. Give the CFO a release or hold decision and the CRO a Q4 operating action. Identify an owner and review date for each. Add an appendix with the independent query, reconciliations, and the versioning policy for a late correction.
+
+**Interview prompt** The CFO and a Salesforce dashboard disagree by $125,000. Walk through how you isolate timing differences from grain errors.
+
+Compare with the [executive reporting solution](../solutions/03-reporting.md).

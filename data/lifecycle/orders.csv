@@ -1,0 +1,6 @@
+opportunity_id,signed_version,approved_version,approved_routes,invoice_id,invoice_date,due_date,invoice_cents,cash_cents
+O012,1,1,Sales,INV-012,2025-09-21,2025-10-21,3131600,2500000
+O013,2,2,Sales|Finance,INV-013A,2025-09-25,2025-11-24,4137200,0
+O013,2,2,Sales|Finance,INV-013B,2025-09-25,2025-11-24,4137200,0
+O014,2,1,Sales|Finance,,,,0,0
+O002,1,1,,INV-002,2025-09-06,2025-10-21,4628000,4628000

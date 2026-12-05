@@ -9,4 +9,4 @@
 3. Run `python -m revops plan`. Recompute using 100% ramp for EMEA Growth in a scratch calculation with `allocate_quota`. Explain the change for that rep and the offset to the other territories.
 4. Write a planning note describing what the model needs to know about account workload, demand, rep capacity and ownership transition dates. Use a clear effective date for any proposed ownership change so historical credit stays attributable.
 
-**Check** R3 receives $61,054.46 at 75% ramp. Quotas sum to exactly $1,800,000 under either ramp assumption. Raise a review exception for an unknown region and confirm that an account cannot belong to two territories under the rules.
+Compare with the [reference solution](../solutions/06-planning.md).

@@ -1,0 +1,7 @@
+opportunity_id,outcome,evidence_date,renewal_arr_cents,expansion_arr_cents,risk_note
+O012,Renewed,2026-09-18,2631600,0,Procurement completed annual renewal
+O013,Renewed,2026-09-23,3000000,0,Downsell after seat audit
+O014,Churned,2026-09-19,0,0,Customer migrated to incumbent vendor
+O016,Renewed,2026-09-10,5400000,1200000,Additional region signed alongside renewal
+O031,Pending,,0,0,Buyer asked for extension and Legal has not approved it
+O047,Renewed,2026-08-24,2640000,0,Customer signed annual renewal

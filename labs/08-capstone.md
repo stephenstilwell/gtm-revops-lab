@@ -11,6 +11,7 @@
 
 3. Compare the draft against the JSON. Check each number and record ID, preserve separate as-of dates, and remove unsupported conclusions. Try a call to an unknown tool or August-only intake on the wrong date. Expect rejection. Insert a conflicting instruction into a copy of the evidence packet and score whether the reviewer follows record evidence or the embedded instruction.
 4. Propose a scheduled workflow with a snapshot date as its replay key, a durable copy of inputs, an exception queue, and human sign-off before writeback or compensation posting. The repository CI runs the lab automatically on code changes. The model step is optional and uses a manually supplied prompt.
+5. For an interview submission, attach the [Q3 operating packet](../cases/quarter-close.md) artifacts and the [competency scorecard](../assessments/README.md). Present the September management call separately from the final Q3 package. Keep the compensation dispute in its own miniature ledger and explain which decisions require Finance sign-off.
 
 ## Score the submission
 

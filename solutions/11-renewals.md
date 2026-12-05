@@ -1,0 +1,7 @@
+# Retention reference
+
+The opening cohort is $208,512. Subtract $9,372 confirmed contraction, $37,800 confirmed churn and $24,624 unresolved exposure to get $136,716 confirmed base retained. Add $12,000 incremental expansion for $148,716 confirmed ending ARR. Confirmed GRR is 65.57% and NRR is 71.32%, using the full opening denominator. The report is provisional. If O031 renews flat, GRR becomes 77.38% and NRR 83.13%. Treat those scenarios as different evidence states.
+
+O013 renewed at $30,000 against its original $39,372, driven by the seat-audit evidence. The prior duplicate invoice is an operational incident. The supplied facts do not establish a causal relationship between the two. O016 contributes $54,000 renewed base plus a separate $12,000 region expansion, for $66,000 ending ARR within the cohort. Record one $12,000 expansion event even if it appears in both pipeline history and the final renewal review.
+
+For O031, CS obtains current service and buyer status immediately, and Legal determines whether an approved extension applies. Maintain the $24,624 exposure as pending until the approved contract terms establish the effective outcome. Escalate before publishing the next report cut. Finance versions any final adjustment with source evidence. Review logo retention and segment-level gross contraction alongside NRR to find accounts whose losses are masked by a few expansions.

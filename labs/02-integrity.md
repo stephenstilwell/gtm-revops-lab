@@ -1,12 +1,21 @@
-# 02 Sales data integrity and API ingestion
+# 02 Data governance, integrity and API ingestion
 
-**Scenario** A partner feed sends five opportunity candidates. An account mismatch could assign pipeline to the wrong rep, while an ambiguous duplicate could inflate forecast coverage.
+**Outcome** Contain an intake incident, classify the records, and design a replay that a second operator can run safely. Use [case B](../cases/quarter-close.md#b-partner-feed-incident--august-15) and [crm_intake.csv](../data/crm_intake.csv). Allow 60–90 minutes.
 
-**Objective** Identify 11 issue instances across four rows and prove that a two-page export retains its final record.
+## 1. Classify five records by hand
 
-1. Inspect [crm_intake.csv](../data/crm_intake.csv). Normalize domain case and whitespace, check the referenced Account, compare canonical domain, validate stage and close date, and check amount and next step. Evaluate stale dates as of August 15. Preserve the original input values.
-2. Build a disposition table with source ID, issues, evidence, remediation owner and next action. Hold I001 and I002 as a group for opportunity identity review. Ask the source owner for a unique deal ID and the sales owner to confirm the right account and date. Send I003 back for account, stage and amount resolution. Ask Finance whether I005 is a malformed deal or a credit event that belongs in a different workflow.
-3. Build a paginated client around a `fetch(path)` callable. Keep the query locator opaque, detect repeated cursors, and validate that the transport only accepts relative Salesforce paths. In the training org, reconcile count and unique IDs after the export. In a real incremental pipeline, add a stable watermark, replay window, idempotent upsert and deletion handling.
-4. Run `python -m revops audit` and `python -m revops api`. Compare with [operations.py](../revops/operations.py) and [integration.py](../revops/integration.py).
+For each source ID list the original values, normalized domain, rule failure, severity, decision owner, and evidence required to release it. Use August 15 for stale dates. Mark the difference between syntactic failure, a bad reference, and ambiguous commercial identity. Keep the raw input.
 
-**Check** Issues per failed row are 1, 4, 5 and 1 for I001, I002, I003 and I005. I004 is clean. The final API record is Cairn Logistics. Explain why passing schema validation and passing commercial identity review require separate decisions.
+## 2. Build controls and replay
+
+Sketch raw landing, staged validation, quarantine, review, publication and audit history. Write the source contract for stable identity, stage, close date, and amount. Specify which system or role has authority when those values conflict. Use a tenant-scoped idempotency key. Explain how an identical retry differs from the same key with changed payload and how crash recovery works between a CRM write and acknowledgement.
+
+Replay the two API pages with a `fetch(path)` callable. Compare the IDs and count to the fixture metadata. Simulate a timeout and a repeated locator. Explain the difference between restarting a full export and checkpointing an incremental sync. Use `python -m revops audit` and `python -m revops api` to check observations after you write your own.
+
+## 3. Operate the incident
+
+Write a short incident update. State the exposure, containment, whom you paged, and both SLA deadlines in business time. Decide whether to accept the urgent I002 request and document what approval would reopen that decision. Define one rate and one age metric, each with a denominator or clock origin.
+
+**Interview prompt** A partner sent a clean-looking row with an existing account domain. When can you safely update an opportunity, and what proves that it is the same deal?
+
+Compare with the [data governance solution](../solutions/02-governance.md).

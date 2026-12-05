@@ -2,6 +2,8 @@
 
 Use a Salesforce training org in which you can administer metadata and create sample records. Setup labels and available user licenses vary. All core Python commands work with the repository fixtures.
 
+Use this base setup as the first configuration checkpoint in the [live implementation practicum](practicum.md), which adds repeatable imports, contracts, reports and troubleshooting.
+
 ## Configure the objects
 
 1. In Setup → Object Manager → Account → Fields & Relationships, create a Text field labeled Lab Account ID with API name `Lab_Account_ID__c`. Set it as External ID and Unique. In Object Manager → Opportunity, confirm that Stage, Close Date, Amount and Next Step are available to your training user.

@@ -1,0 +1,6 @@
+[
+  {"tool": "quote_to_cash", "arguments": {}},
+  {"tool": "renewals", "arguments": {}},
+  {"tool": "capacity", "arguments": {"hire_delay": false}},
+  {"tool": "capacity", "arguments": {"hire_delay": true}}
+]

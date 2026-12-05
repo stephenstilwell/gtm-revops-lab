@@ -1,0 +1,5 @@
+rep_id,oct_ramp_pct,nov_ramp_pct,dec_ramp_pct,monthly_productivity_cents,attainment_pct,qualified_pipeline_cents,win_rate_pct
+R1,100,100,100,12000000,85,120000000,32
+R2,100,100,100,30000000,80,215000000,30
+R3,50,75,100,11500000,80,80000000,30
+R4,100,100,100,31000000,85,245000000,30
